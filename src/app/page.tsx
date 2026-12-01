@@ -34,8 +34,9 @@ function lowestPrice(prices: number[]): string {
 export async function generateMetadata(): Promise<Metadata> {
   const packages = await loadPackages();
   const from = lowestPrice(packages.map((item) => item.price));
-  const title = `สมัครเน็ตบ้านทรู ไฟเบอร์ เริ่ม ${from} บาท เช็กพื้นที่ทั่วไทย | True Fiber Home`;
-  const description = `สมัครเน็ตบ้านทรูออนไลน์กับตัวแทนจำหน่ายที่ได้รับการแต่งตั้ง เน็ตไฟเบอร์เริ่ม ${from} บาทต่อเดือน พร้อมเราเตอร์ WiFi 6 ส่งตำแหน่งบ้านทาง LINE เพื่อเช็กพื้นที่ติดตั้งได้ทุกจังหวัด`;
+  // Search Console's top queries for the site are "true fiber" and "ทรูไฟเบอร์".
+  const title = `สมัครเน็ตบ้านทรูไฟเบอร์ (True Fiber) เริ่ม ${from} บาท เช็กพื้นที่ทั่วไทย`;
+  const description = `สมัครเน็ตบ้านทรูไฟเบอร์ (True Gigatex Fiber) กับตัวแทนจำหน่ายที่ได้รับการแต่งตั้ง เริ่ม ${from} บาทต่อเดือน พร้อมเราเตอร์ WiFi 6 ส่งตำแหน่งบ้านทาง LINE เพื่อเช็กพื้นที่ติดตั้งได้ทั้ง 77 จังหวัด`;
 
   return {
     title: { absolute: title },

@@ -31,7 +31,6 @@ export const metadata: Metadata = {
     "ติดตั้งเน็ตบ้าน",
     "โปรเน็ตทรู",
     "True Fiber Home",
-    "บริการอินเทอร์เน็ตอุบลราชธานี",
   ],
   authors: [{ name: "True Fiber Home" }],
   creator: "True Fiber Home",
