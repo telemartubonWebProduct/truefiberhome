@@ -61,28 +61,28 @@ export default async function HomePage() {
   const marquee = [...MARQUEE, `เริ่ม ${from} บาท`];
 
   const jsonLd = [
+    // Packages are subscriptions to a service, not shippable products: marked up as
+    // Product, Google checks them as merchant listings and flags every one for missing
+    // image, shipping and returns (PR #1 removed Product markup for the same reason).
     {
       "@context": "https://schema.org",
-      "@type": "ItemList",
-      name: "แพ็กเกจเน็ตบ้านทรูออนไลน์",
-      numberOfItems: packages.length,
-      itemListElement: packages.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "Product",
+      "@type": "Service",
+      name: "อินเทอร์เน็ตบ้านไฟเบอร์ True Online",
+      serviceType: "อินเทอร์เน็ตบ้านไฟเบอร์",
+      provider: { "@type": "Organization", name: "บริษัท เทเลมาร์ท คอมมิวนิเคชั่น จำกัด", url: SITE_URL },
+      areaServed: { "@type": "Country", name: "ประเทศไทย" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "แพ็กเกจเน็ตบ้านทรูออนไลน์",
+        itemListElement: packages.map((item) => ({
+          "@type": "Offer",
           name: item.name,
           description: [item.speedLabel, item.termLabel, ...item.perks].filter(Boolean).join(" · "),
-          brand: { "@type": "Brand", name: "True Online" },
-          offers: {
-            "@type": "Offer",
-            price: item.price,
-            priceCurrency: "THB",
-            availability: "https://schema.org/InStock",
-            url: absoluteUrl("/#packages"),
-          },
-        },
-      })),
+          price: item.price,
+          priceCurrency: "THB",
+          url: absoluteUrl("/#packages"),
+        })),
+      },
     },
     {
       "@context": "https://schema.org",
