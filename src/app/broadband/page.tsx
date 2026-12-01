@@ -6,12 +6,13 @@ import { prisma } from "@/src/lib/prisma";
 import BroadbandPromotionsClient from "./BroadbandPromotionsClient";
 
 export const metadata: Metadata = {
-  title: "โปรเน็ตบ้านทรู แพ็กเกจล่าสุด",
+  // Search Console: "แพ็กเกจ wifi", "แพ็กเกจเน็ตบ้านทรู ราคา" and "true fiber package" reach this page.
+  title: "โปรเน็ตบ้านทรู แพ็กเกจ WiFi ไฟเบอร์ ราคาล่าสุด",
   description:
-    "เปรียบเทียบโปรเน็ตบ้านทรู ความเร็ว ราคา และสิทธิพิเศษล่าสุด พร้อมเช็กพื้นที่ติดตั้งและสมัครกับทีมงาน True Fiber Home",
+    "เทียบแพ็กเกจเน็ตบ้านทรู (True Fiber) ทุกโปร ความเร็ว ราคาต่อเดือน สัญญา และของที่ได้ เช่น เราเตอร์ WiFi 6 กล่องดูหนัง กล้อง CCTV และ Mesh WiFi เช็กพื้นที่ติดตั้งและสมัครกับตัวแทนที่ได้รับการแต่งตั้ง",
   alternates: { canonical: "/broadband" },
   openGraph: {
-    title: "โปรเน็ตบ้านทรู แพ็กเกจล่าสุด | True Fiber Home",
+    title: "โปรเน็ตบ้านทรู แพ็กเกจ WiFi ไฟเบอร์ ราคาล่าสุด | True Fiber Home",
     description:
       "รวมแพ็กเกจเน็ตบ้านทรู ราคาและสิทธิพิเศษล่าสุด เช็กพื้นที่และสมัครได้ทันที ",
     url: "/broadband",
