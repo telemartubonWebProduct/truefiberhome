@@ -1,13 +1,7 @@
 import { PROVINCE_AREAS, type ProvinceArea } from "@/src/data/province-areas";
 
-/**
- * Provinces served by the sister site truegetherth.com, which already ranks for
- * them. They get no area page here so the two sites do not compete.
- */
-const COVERED_ELSEWHERE = new Set(["อุบลราชธานี", "ศรีสะเกษ", "อำนาจเจริญ"]);
-
-/** Provinces that have an area page on this site. */
-export const LISTED_AREAS: ProvinceArea[] = PROVINCE_AREAS.filter((area) => !COVERED_ELSEWHERE.has(area.name));
+/** Provinces that have an area page on this site: all 77. */
+export const LISTED_AREAS: ProvinceArea[] = PROVINCE_AREAS;
 
 export function findArea(slug: string): ProvinceArea | undefined {
   return LISTED_AREAS.find((area) => area.slug === slug);
