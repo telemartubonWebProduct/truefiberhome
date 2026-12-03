@@ -257,13 +257,6 @@ export default function WEnergyClient({ plans, currentPage, totalPages, content 
               <h3 className="text-2xl font-semibold text-slate-900">{packageSectionTitle}</h3>
               <p className="mt-1 text-sm text-slate-500">{packageSectionSubtitle}</p>
             </div>
-            <a
-              href="/dashboard/solar"
-              className="inline-flex items-center gap-1 self-start rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 transition-colors hover:bg-slate-100"
-            >
-              เปิดหลังบ้าน
-              <ArrowOutwardRoundedIcon className="!text-[16px]" />
-            </a>
           </div>
 
           <StoreSearch placeholder="ค้นหาแพ็กเกจโซล่าเซลล์..." />

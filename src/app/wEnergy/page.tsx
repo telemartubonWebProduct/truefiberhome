@@ -56,7 +56,7 @@ function getDefaultContent(): WEnergyPageContent {
     productPhone: solarProductInfo.contactPhone,
     productImageUrl: solarProductInfo.imageSrc,
     packageSectionTitle: "แพ็กเกจแนะนำ",
-    packageSectionSubtitle: "ปรับราคาได้จากหลังบ้าน dashboard และอัปเดตขึ้นหน้านี้อัตโนมัติ",
+    packageSectionSubtitle: "เลือกขนาดระบบที่เหมาะกับค่าไฟของบ้านหรือธุรกิจ ทีมงานสำรวจหน้างานก่อนเสนอราคาจริง",
     knowledgeTitle: "ความรู้พื้นฐานก่อนติดตั้ง",
     knowledgeSubtitle: "สรุปประเด็นสำคัญที่ควรรู้ก่อนตัดสินใจติดตั้งระบบโซล่าเซลล์",
     knowledgeItems: buildDefaultKnowledgeItems(),
