@@ -6,6 +6,8 @@
  * (LINE_CHANNEL_ACCESS_TOKEN). It stays off until both variables are set:
  *   LINE_LEAD_CHANNEL_ACCESS_TOKEN  channel access token of the lead bot
  *   LINE_LEAD_TARGET_ID             user id or group id to notify; several, comma separated
+ * LINE_LEAD_CHANNEL_SECRET is only for /api/line-lead-webhook, which replies with the
+ * group id when the bot joins a group or someone types "id" there.
  */
 
 /** Where customers add the shop on LINE after sending the form. */
