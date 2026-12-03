@@ -173,8 +173,8 @@ export default async function GuidePage({ params }: Params) {
                 <HomeIcon name="pin" />
                 เช็กพื้นที่ทาง LINE
               </TrackedLineLink>
-              <Link className="btn btn-l" href="/#packages">
-                ดูแพ็กเกจและราคา
+              <Link className="btn btn-l" href="/broadband">
+                ดูโปรเน็ตบ้านทรูและราคา
               </Link>
             </div>
           </aside>
