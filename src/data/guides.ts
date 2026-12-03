@@ -1007,6 +1007,22 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+/** The short list shown on the home page and area pages; /guides lists everything. */
+const FEATURED_SLUGS = [
+  "first-time-home-internet",
+  "500-vs-1000-mbps",
+  "fix-slow-home-wifi",
+  "fiber-router-los-red-light",
+  "mesh-wifi-multi-storey",
+  "fiber-vs-5g-home-router",
+];
+
+export const FEATURED_GUIDES: Guide[] = FEATURED_SLUGS.map((slug) => {
+  const guide = GUIDES.find((item) => item.slug === slug);
+  if (!guide) throw new Error(`Unknown featured guide: ${slug}`);
+  return guide;
+});
+
 export function findGuide(slug: string): Guide | undefined {
   return GUIDES.find((guide) => guide.slug === slug);
 }
