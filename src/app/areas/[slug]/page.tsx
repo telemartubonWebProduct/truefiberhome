@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const from = await lowestPrice();
   const unit = districtUnit(area);
-  const title = `เน็ตบ้านทรู ${area.name} เริ่ม ${from} บาท เช็กพื้นที่ติดตั้ง | True Fiber Home`;
+  const title = `เน็ตบ้านทรู ${area.name} เริ่ม ${from} บาท เช็กพื้นที่ติดตั้ง`;
   const description = `สมัครเน็ตบ้านทรูออนไลน์ใน${provinceLabel(area)} เน็ตไฟเบอร์เริ่ม ${from} บาทต่อเดือน พร้อมเราเตอร์ WiFi 6 ส่งตำแหน่งบ้านทาง LINE เพื่อเช็กคู่สายได้ทั้ง ${area.districts.length} ${unit}`;
   const path = areaPath(area);
 
