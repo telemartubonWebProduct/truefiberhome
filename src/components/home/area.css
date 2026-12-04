@@ -18,6 +18,7 @@
 .tfh .ar-districts{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:28px}
 .tfh .ar-tint{background:#fff}
 .tfh .ar-steps{max-width:760px}
+.tfh .ar-h3{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin-top:32px}
 .tfh .ar-regions{display:grid;gap:56px}
 .tfh .ar-regions h2{font-size:clamp(24px,3.4vw,36px)}
 @media(min-width:900px){

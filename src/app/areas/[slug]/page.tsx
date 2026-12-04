@@ -15,6 +15,7 @@ import { lineSupport } from "@/src/context/line-path";
 import { FEATURED_GUIDES, GUIDES } from "@/src/data/guides";
 import { INSTALL_STEPS } from "@/src/data/install-steps";
 import type { ProvinceArea } from "@/src/data/province-areas";
+import { KIND_ADVICE, PROVINCE_NOTES } from "@/src/data/province-notes";
 import { LISTED_AREAS, areaPath, districtUnit, findArea, provinceLabel } from "@/src/lib/areas";
 import { getHomePackages } from "@/src/lib/home-packages";
 import { absoluteUrl, formatPhone, telHref } from "@/src/lib/site";
@@ -40,7 +41,18 @@ async function lowestPrice(): Promise<string> {
 function areaFaq(area: ProvinceArea, from: string) {
   const unit = districtUnit(area);
   const label = provinceLabel(area);
+  const hubs = PROVINCE_NOTES[area.slug]?.hubs ?? [];
+  const hubFaq =
+    hubs.length >= 2
+      ? [
+          {
+            q: `อยู่${unit}${hubs[0]}หรือ${unit}${hubs[1]} ติดเน็ตบ้านทรูได้ไหม`,
+            a: `ทั้งสอง${unit}เป็นย่านชุมชนหลักของ${label} ย่านที่บ้านเรือนหนาแน่นมักมีโครงข่ายไฟเบอร์มากกว่าพื้นที่ห่างไกล แต่ยังต้องเช็กเป็นรายบ้าน เพราะซอยเดียวกันบางบ้านติดได้ บางบ้านยังไม่มีคู่สาย ส่งตำแหน่งบ้านมาให้เจ้าหน้าที่เช็กได้โดยไม่มีค่าใช้จ่าย`,
+          },
+        ]
+      : [];
   return [
+    ...hubFaq,
     {
       q: `เน็ตบ้านทรูติดตั้งได้ทุก${unit}ใน${label}ไหม`,
       a: `ไม่ทุกจุด ขึ้นกับว่ามีสายไฟเบอร์ผ่านหน้าบ้านหรือไม่ ${label}มี ${area.districts.length} ${unit} และแต่ละซอยเข้าถึงไม่เท่ากัน ส่งตำแหน่งบ้านหรือปักหมุดทาง LINE เจ้าหน้าที่จะเช็กคู่สายตามที่อยู่จริงแล้วแจ้งผลให้`,
@@ -88,6 +100,8 @@ export default async function AreaPage({ params }: Params) {
   const faq = areaFaq(area, from);
   const nearby = LISTED_AREAS.filter((item) => item.region === area.region && item.slug !== area.slug);
   const source = `area_${area.slug}`;
+  const note = PROVINCE_NOTES[area.slug];
+  const advice = note ? KIND_ADVICE[note.kind] : undefined;
 
   const jsonLd = [
     {
@@ -143,7 +157,7 @@ export default async function AreaPage({ params }: Params) {
               <span className="nb">เน็ตบ้านทรู</span> <em className="nb">{area.name}</em>
             </h1>
             <p className="ar-lead">
-              สมัครเน็ตบ้านทรูออนไลน์ใน{label} เริ่ม {from} บาทต่อเดือน ส่งตำแหน่งบ้านทาง LINE
+              ติดเน็ตบ้านทรูใน{label} สมัครออนไลน์ได้ เริ่ม {from} บาทต่อเดือน ส่งตำแหน่งบ้านทาง LINE
               เจ้าหน้าที่เช็กคู่สายให้ก่อนสมัคร
             </p>
             <div className="ar-acts">
@@ -167,6 +181,28 @@ export default async function AreaPage({ params }: Params) {
           </div>
         </div>
       </section>
+
+      {note && advice && (
+        <section id="local" className="ar-tint">
+          <div className="wrap">
+            <h2>
+              <span className="nb">ติดเน็ตบ้านทรูใน{area.name}</span> <span className="nb">ต้องรู้อะไร</span>
+            </h2>
+            <p className="sub">{note.note}</p>
+            <p className="sub">
+              ย่านชุมชนหลักของ{label} ได้แก่ {note.hubs.map((hub) => `${unit}${hub}`).join(" ")}{" "}
+              ถ้าบ้านคุณอยู่นอกย่านเหล่านี้ก็ส่งตำแหน่งมาเช็กได้เช่นกัน
+            </p>
+            <h3 className="ar-h3">{advice.heading}</h3>
+            <p className="sub">
+              {advice.text} อ่านต่อใน{" "}
+              <Link href={`/guides/${advice.guide.slug}`} style={{ textDecoration: "underline" }}>
+                {advice.guide.label}
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       <section id="districts">
         <div className="wrap">
