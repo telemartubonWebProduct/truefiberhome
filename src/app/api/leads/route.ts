@@ -1,6 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/src/lib/dashboard-auth";
-import { leadMessage, newRefCode, notifyLeadBot, parseLead } from "@/src/lib/lead";
+import { hasAttribution, leadMessage, listLeads, newRefCode, notifyLeadBot, parseLead } from "@/src/lib/lead";
 import { capiConfigured, clientIpFrom, sendCapiEvent } from "@/src/lib/meta-capi";
 import { applyRequestRateLimit } from "@/src/lib/rate-limit";
 
@@ -43,8 +43,23 @@ export async function POST(request: NextRequest) {
   let savedId: string | null = null;
   try {
     const { prisma } = await import("@/src/lib/prisma");
-    const row = await prisma.leadRequest.create({ data: { ...lead, refCode } });
-    savedId = row.id;
+    // The attribution columns are added by prisma/lead-requests-attribution.sql. Leads without
+    // attribution never name them, and one that has it is saved again without it if the
+    // columns are not there yet, so the form keeps working before that SQL has run.
+    const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, fbclid, ...base } = lead;
+    const attribution = { utmSource, utmMedium, utmCampaign, utmContent, utmTerm, fbclid };
+    const insert = (data: typeof base & Partial<typeof attribution>) =>
+      prisma.leadRequest.create({ data: { ...data, refCode }, select: { id: true } });
+    if (hasAttribution(lead)) {
+      try {
+        savedId = (await insert({ ...base, ...attribution })).id;
+      } catch (error) {
+        console.error("[lead] บันทึกพร้อมข้อมูลแอดไม่สำเร็จ ลองบันทึกแบบไม่มีข้อมูลแอด:", error);
+        savedId = (await insert(base)).id;
+      }
+    } else {
+      savedId = (await insert(base)).id;
+    }
   } catch (error) {
     console.error("[lead] บันทึกลงฐานข้อมูลไม่สำเร็จ:", error);
   }
@@ -63,7 +78,7 @@ export async function POST(request: NextRequest) {
     after(async () => {
       try {
         const { prisma } = await import("@/src/lib/prisma");
-        await prisma.leadRequest.update({ where: { id }, data: { lineSent: true } });
+        await prisma.leadRequest.update({ where: { id }, data: { lineSent: true }, select: { id: true } });
       } catch (error) {
         console.error("[lead] อัปเดตสถานะการส่ง LINE ไม่สำเร็จ:", error);
       }
@@ -97,7 +112,7 @@ export async function GET() {
 
   try {
     const { prisma } = await import("@/src/lib/prisma");
-    const leads = await prisma.leadRequest.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
+    const leads = await listLeads(prisma);
     return NextResponse.json({ leads });
   } catch (error) {
     console.error("[lead] อ่านรายการไม่สำเร็จ:", error);

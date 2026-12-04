@@ -16,6 +16,12 @@ create table if not exists public.lead_requests (
   longitude     double precision,
   address_note  text,
   source        text,
+  utm_source    text,
+  utm_medium    text,
+  utm_campaign  text,
+  utm_content   text,
+  utm_term      text,
+  fbclid        text,
   line_sent     boolean not null default false,
   status        text not null default 'new',
   created_at    timestamp(3) not null default current_timestamp

@@ -87,6 +87,7 @@ import { prisma } from "@/src/lib/prisma";
 import { SiteSettingsProvider } from "@/src/context/SiteSettingsContext";
 import ChatWidgetVisibility from "@/src/components/chat/ChatWidgetVisibility";
 import ConsentAnalytics from "@/src/components/analytics/ConsentAnalytics";
+import AttributionCapture from "@/src/components/analytics/AttributionCapture";
 
 export default async function RootLayout({
   children,
@@ -190,6 +191,7 @@ export default async function RootLayout({
                 <BottomNav />
               </div>
               {isProductionDeploy ? <Analytics /> : null}
+              <AttributionCapture />
               {isProductionDeploy ? <ConsentAnalytics /> : null}
               <ChatWidgetVisibility />
             </ThemeProvider>
