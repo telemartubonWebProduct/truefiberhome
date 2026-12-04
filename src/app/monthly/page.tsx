@@ -10,8 +10,9 @@ import { monthlyCategories, monthlyPackages } from "@/src/data/monthly";
 import type { PackageCategory, PackageItem, PerkItem } from "@/src/types/package";
 
 export const metadata: Metadata = {
-  title: "แพ็กเกจซิมรายเดือน",
-  description: "เปรียบเทียบแพ็กเกจรายเดือน ทั้งเน็ต โทร และบันเทิง พร้อมสมัครได้ทันทีจากเจ้าหน้าที่",
+  title: "ซิมรายเดือน ทรู ดีแทค แพ็กเกจเน็ตและโทร เปิดเบอร์ใหม่ ย้ายค่าย",
+  description:
+    "เทียบแพ็กเกจซิมรายเดือน ทรู ดีแทค ทั้งเน็ต โทร และความบันเทิง เปิดเบอร์ใหม่หรือย้ายค่ายเบอร์เดิม สมัครกับเจ้าหน้าที่ทาง LINE และโทรศัพท์",
   alternates: { canonical: "/monthly" },
 };
 

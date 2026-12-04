@@ -150,6 +150,8 @@ export default async function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "True Fiber Home",
+              legalName: "บริษัท เทเลมาร์ท คอมมิวนิเคชั่น จำกัด",
+              sameAs: ["https://www.facebook.com/profile.php?id=61571963492436"],
               url: siteUrl,
               logo: `${siteUrl}/assets/Trueonline-logo.svg.png`,
               contactPoint: phones.map((telephone) => ({

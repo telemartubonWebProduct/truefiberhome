@@ -6,8 +6,10 @@ import WEnergyClient from "./components/WEnergyClient";
 import type { SolarPlan, WEnergyKnowledgeItem, WEnergyPageContent } from "./types";
 
 export const metadata: Metadata = {
-  title: "โซล่าเซลล์พลังงานสะอาด | W&W Energy",
-  description: "บริการติดตั้งโซล่าเซลล์ครบวงจร พร้อมแพ็กเกจที่อัปเดตจากหลังบ้านแบบเรียลไทม์",
+  // Search Console: found through "w&w energy", "w&w true" and "true solar cell".
+  title: "W&W Energy โซล่าเซลล์ ติดตั้งโซล่าเซลล์บ้านและธุรกิจ",
+  description:
+    "ติดตั้งโซล่าเซลล์ W&W Energy สำหรับบ้านและธุรกิจ เลือกขนาดระบบตามค่าไฟ ทีมงานสำรวจหน้างานก่อนเสนอราคา สอบถามทาง LINE หรือโทรศัพท์",
   alternates: { canonical: "/wEnergy" },
 };
 
