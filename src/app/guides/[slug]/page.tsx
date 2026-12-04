@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const guide = findGuide(slug);
   if (!guide) return {};
 
-  const title = `${guide.title} | True Fiber Home`;
+  const title = `${guide.metaTitle ?? guide.title} | True Fiber Home`;
   const path = `/guides/${guide.slug}`;
   return {
     title: { absolute: title },

@@ -263,6 +263,19 @@ export default async function BroadbandPage() {
               พื้นที่ให้บริการทั้ง 77 จังหวัด
             </Link>
           </p>
+          <p className="mt-2 text-sm text-slate-600">
+            ก่อนสมัคร อ่าน{" "}
+            <Link href="/guides/home-internet-install-cost" className="font-semibold text-[#2864dc] underline">
+              ติดเน็ตบ้านมีค่าใช้จ่ายอะไรบ้าง
+            </Link>{" "}
+            <Link href="/guides/home-internet-contract-explained" className="font-semibold text-[#2864dc] underline">
+              สัญญา 12 และ 24 เดือนต่างกันอย่างไร
+            </Link>{" "}
+            และ{" "}
+            <Link href="/guides/true-online-signup-documents" className="font-semibold text-[#2864dc] underline">
+              เอกสารที่ใช้สมัครเน็ตบ้านทรู
+            </Link>
+          </p>
         </section>
       )}
 
