@@ -7,9 +7,9 @@ import { tfhClass } from "@/src/components/home/fonts";
 import { GUIDES } from "@/src/data/guides";
 import { absoluteUrl } from "@/src/lib/site";
 
-const title = "คู่มือเน็ตบ้าน เลือกความเร็ว WiFi และการติดตั้ง | True Fiber Home";
+const title = "คู่มือติดเน็ตบ้าน เลือกค่าย ค่าใช้จ่าย สัญญา และแก้ปัญหา WiFi | True Fiber Home";
 const description =
-  "คู่มือสำหรับคนกำลังจะติดเน็ตบ้านหรือใช้อยู่แล้วมีปัญหา เลือกความเร็วให้พอดีบ้าน เข้าใจ WiFi 6 และ Mesh แก้เน็ตช้าด้วยตัวเอง และสิ่งที่ต้องเตรียมก่อนช่างเข้าติดตั้ง";
+  "คู่มือสำหรับคนกำลังจะติดเน็ตบ้านหรือใช้อยู่แล้วมีปัญหา เลือกค่ายและความเร็วให้พอดีบ้าน รู้ค่าใช้จ่ายและสัญญาก่อนสมัคร เข้าใจ WiFi 6 และ Mesh แก้เน็ตช้าด้วยตัวเอง และสิ่งที่ต้องเตรียมก่อนช่างเข้าติดตั้ง";
 
 export const metadata: Metadata = {
   title: { absolute: title },

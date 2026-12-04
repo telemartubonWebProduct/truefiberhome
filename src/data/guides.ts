@@ -1,6 +1,8 @@
 // Guides shown under /guides. Written in-house; keep every factual claim checkable
 // and keep prices out of the text (packages change), linking to the package list instead.
 
+import { SIGNUP_GUIDES } from "./guides-signup";
+
 export type GuideSection = {
   heading: string;
   paragraphs: string[];
@@ -13,6 +15,8 @@ export type GuideSection = {
 export type Guide = {
   slug: string;
   title: string;
+  /** Search result title when it should differ from the on-page heading. */
+  metaTitle?: string;
   /** Short name for links and cards. */
   short: string;
   description: string;
@@ -23,10 +27,12 @@ export type Guide = {
   published: string;
 };
 
-export const GUIDES: Guide[] = [
+const CORE_GUIDES: Guide[] = [
   {
     slug: "true-gigatex-fiber-router",
     title: "เราเตอร์ True Gigatex Fiber เข้าหน้าตั้งค่าและเปลี่ยนรหัส WiFi อย่างไร",
+    // Search Console: this page is found through "192.168.1.1 true" and "ตั้งค่าเราเตอร์ทรู".
+    metaTitle: "192.168.1.1 True เข้าหน้าตั้งค่าเราเตอร์ทรู เปลี่ยนรหัส WiFi",
     short: "เราเตอร์ True Gigatex Fiber",
     description:
       "วิธีหาที่อยู่และรหัสเข้าหน้าตั้งค่าเราเตอร์ True Gigatex Fiber เปลี่ยนชื่อและรหัส WiFi ด้วยตัวเอง และสิ่งที่ควรรู้ก่อนกดรีเซ็ตเครื่อง",
@@ -1007,9 +1013,13 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+export const GUIDES: Guide[] = [...CORE_GUIDES, ...SIGNUP_GUIDES];
+
 /** The short list shown on the home page and area pages; /guides lists everything. */
 const FEATURED_SLUGS = [
   "first-time-home-internet",
+  "which-home-internet-provider",
+  "home-internet-install-cost",
   "500-vs-1000-mbps",
   "fix-slow-home-wifi",
   "fiber-router-los-red-light",
