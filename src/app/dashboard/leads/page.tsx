@@ -1,22 +1,7 @@
-import { leadBotConfigured, mapsLink } from "@/src/lib/lead";
+import { attributionLabel, hasAttribution, leadBotConfigured, listLeads, mapsLink, type LeadRow } from "@/src/lib/lead";
 import { formatPhone, telHref } from "@/src/lib/site";
 
 export const dynamic = "force-dynamic";
-
-type LeadRow = {
-  id: string;
-  refCode: string;
-  fullName: string;
-  phone: string;
-  packageName: string;
-  packageInfo: string | null;
-  latitude: number | null;
-  longitude: number | null;
-  addressNote: string | null;
-  source: string | null;
-  lineSent: boolean;
-  createdAt: Date;
-};
 
 const formatDateTime = (value: Date) =>
   new Intl.DateTimeFormat("th-TH", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(value);
@@ -24,7 +9,7 @@ const formatDateTime = (value: Date) =>
 async function loadLeads(): Promise<{ leads: LeadRow[]; error: string | null }> {
   try {
     const { prisma } = await import("@/src/lib/prisma");
-    const leads = await prisma.leadRequest.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
+    const leads = await listLeads(prisma);
     return { leads, error: null };
   } catch (error) {
     console.error("[dashboard/leads] อ่านรายการไม่สำเร็จ:", error);
@@ -58,7 +43,7 @@ export default async function LeadsPage() {
 
       {leads.length > 0 && (
         <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
-          <table className="w-full min-w-[860px] text-left text-sm">
+          <table className="w-full min-w-[1000px] text-left text-sm">
             <thead className="bg-slate-50 text-slate-600">
               <tr>
                 <th className="px-4 py-3 font-semibold">เวลา</th>
@@ -66,6 +51,7 @@ export default async function LeadsPage() {
                 <th className="px-4 py-3 font-semibold">ชื่อและเบอร์โทร</th>
                 <th className="px-4 py-3 font-semibold">โปรที่สนใจ</th>
                 <th className="px-4 py-3 font-semibold">ตำแหน่งติดตั้ง</th>
+                <th className="px-4 py-3 font-semibold">ที่มา</th>
                 <th className="px-4 py-3 font-semibold">LINE</th>
               </tr>
             </thead>
@@ -96,6 +82,14 @@ export default async function LeadsPage() {
                       </a>
                     )}
                     {lead.addressNote && <div className="text-slate-600">{lead.addressNote}</div>}
+                  </td>
+                  <td className="px-4 py-3 text-slate-600">
+                    {hasAttribution(lead) ? (
+                      <div className="font-medium text-slate-900">{attributionLabel(lead)}</div>
+                    ) : (
+                      <div className="text-slate-400">เข้าเว็บเอง</div>
+                    )}
+                    {lead.source && <div>หน้า {lead.source}</div>}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     {lead.lineSent ? (

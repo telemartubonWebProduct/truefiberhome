@@ -27,7 +27,55 @@ export type LeadInput = {
   longitude: number | null;
   addressNote: string | null;
   source: string | null;
+} & LeadAttribution;
+
+/** Where the visit came from: the utm_* values and fbclid on the landing URL. All null for direct visits. */
+export type LeadAttribution = {
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+  utmContent: string | null;
+  utmTerm: string | null;
+  fbclid: string | null;
 };
+
+export const NO_ATTRIBUTION: LeadAttribution = {
+  utmSource: null,
+  utmMedium: null,
+  utmCampaign: null,
+  utmContent: null,
+  utmTerm: null,
+  fbclid: null,
+};
+
+/** Reads the untrusted `attribution` object the form sends. Unknown keys are dropped, values trimmed and capped. */
+export function parseAttribution(value: unknown): LeadAttribution {
+  const data = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  return {
+    utmSource: text(data.utmSource, 100) || null,
+    utmMedium: text(data.utmMedium, 100) || null,
+    utmCampaign: text(data.utmCampaign, 150) || null,
+    utmContent: text(data.utmContent, 150) || null,
+    utmTerm: text(data.utmTerm, 150) || null,
+    fbclid: text(data.fbclid, 500) || null,
+  };
+}
+
+export function hasAttribution(lead: LeadAttribution): boolean {
+  return Boolean(lead.utmSource || lead.utmMedium || lead.utmCampaign || lead.utmContent || lead.utmTerm || lead.fbclid);
+}
+
+/** "facebook / paid_social / tas_web_lead / ad 1202…": one line for LINE and the dashboard. Empty for direct visits. */
+export function attributionLabel(lead: LeadAttribution): string {
+  const parts = [
+    lead.utmSource ?? (lead.fbclid ? "facebook (fbclid)" : null),
+    lead.utmMedium,
+    lead.utmCampaign,
+    lead.utmContent ? `แอด ${lead.utmContent}` : null,
+    lead.utmTerm ? `ชุด ${lead.utmTerm}` : null,
+  ];
+  return parts.filter((part): part is string => Boolean(part)).join(" / ");
+}
 
 export type LeadErrors = Partial<Record<"fullName" | "phone" | "packageName" | "location", string>>;
 
@@ -83,9 +131,61 @@ export function parseLead(body: unknown): { lead: LeadInput; errors: null } | { 
       longitude: hasPin ? longitude : null,
       addressNote,
       source: text(data.source, 60) || null,
+      ...parseAttribution(data.attribution),
     },
     errors: null,
   };
+}
+
+const LEAD_COLUMNS = {
+  id: true,
+  refCode: true,
+  fullName: true,
+  phone: true,
+  packageName: true,
+  packageInfo: true,
+  latitude: true,
+  longitude: true,
+  addressNote: true,
+  source: true,
+  lineSent: true,
+  status: true,
+  createdAt: true,
+} as const;
+
+const ATTRIBUTION_COLUMNS = {
+  utmSource: true,
+  utmMedium: true,
+  utmCampaign: true,
+  utmContent: true,
+  utmTerm: true,
+  fbclid: true,
+} as const;
+
+export type LeadRow = LeadInput & {
+  id: string;
+  refCode: string;
+  lineSent: boolean;
+  status: string;
+  createdAt: Date;
+};
+
+type LeadReader = {
+  leadRequest: { findMany(args: { orderBy: { createdAt: "desc" }; take: number; select: Record<string, true> }): Promise<unknown[]> };
+};
+
+/**
+ * Newest 200 leads. Before prisma/lead-requests-attribution.sql has run the attribution
+ * columns do not exist, so the read is repeated without them and they come back null.
+ */
+export async function listLeads(prisma: LeadReader): Promise<LeadRow[]> {
+  const query = { orderBy: { createdAt: "desc" as const }, take: 200 };
+  try {
+    return (await prisma.leadRequest.findMany({ ...query, select: { ...LEAD_COLUMNS, ...ATTRIBUTION_COLUMNS } })) as LeadRow[];
+  } catch {
+    const rows = (await prisma.leadRequest.findMany({ ...query, select: LEAD_COLUMNS })) as Omit<LeadRow, keyof LeadAttribution>[];
+    return rows.map((row) => ({ ...row, ...NO_ATTRIBUTION }));
+  }
 }
 
 /** "TF-4821": short enough to type in a chat. Not unique by design; the row id is. */
@@ -110,6 +210,7 @@ export function leadMessage(lead: LeadInput, refCode: string): string {
       : null,
     lead.addressNote ? `ที่อยู่หรือจุดสังเกต: ${lead.addressNote}` : null,
     lead.source ? `มาจากหน้า: ${lead.source}` : null,
+    hasAttribution(lead) ? `มาจากแอด: ${attributionLabel(lead)}` : null,
   ];
   return lines.filter((line): line is string => line !== null).join("\n");
 }

@@ -6,9 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 import "./lead-form.css";
 import TrackedLineLink from "@/src/app/home/components/TrackedLineLink";
+import { readAttribution } from "@/src/lib/attribution";
 import { CONSENT_KEY } from "@/src/lib/consent";
 import type { LeadPlan } from "@/src/lib/home-packages";
-import { LINE_ADD_FRIEND_URL, leadMessage, lineMessageUrl, normalizePhone } from "@/src/lib/lead";
+import { LINE_ADD_FRIEND_URL, NO_ATTRIBUTION, leadMessage, lineMessageUrl, normalizePhone } from "@/src/lib/lead";
 import { hasTrackingConsent, newEventId, trackMetaEvent } from "@/src/lib/meta-pixel";
 import { formatPrice } from "./package-art";
 import type { Pin } from "./LeadMap";
@@ -101,14 +102,14 @@ export default function LeadForm({
     };
     // When the site cannot take the lead, the visitor sends the same text in LINE.
     const handOverToLine = () => {
-      setLineText(leadMessage({ ...lead, source: null }, "ส่งจากหน้าเว็บ"));
+      setLineText(leadMessage({ ...lead, ...NO_ATTRIBUTION, source: null }, "ส่งจากหน้าเว็บ"));
       setStep("line");
     };
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...lead, website, eventId, consent }),
+        body: JSON.stringify({ ...lead, attribution: readAttribution(), website, eventId, consent }),
       });
       const result = await response.json().catch(() => ({}));
       if (response.status >= 500) return handOverToLine();

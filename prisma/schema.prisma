@@ -443,6 +443,13 @@ model LeadRequest {
   longitude   Float?
   addressNote String?  @map("address_note") @db.Text
   source      String?
+  /// Ad attribution from the landing URL. Columns come from prisma/lead-requests-attribution.sql.
+  utmSource   String?  @map("utm_source")
+  utmMedium   String?  @map("utm_medium")
+  utmCampaign String?  @map("utm_campaign")
+  utmContent  String?  @map("utm_content")
+  utmTerm     String?  @map("utm_term")
+  fbclid      String?
   lineSent    Boolean  @default(false) @map("line_sent")
   status      String   @default("new")
   createdAt   DateTime @default(now()) @map("created_at")
