@@ -8,9 +8,9 @@ import ServiceCtaLink from "./components/ServiceCtaLink";
 import { safeAssetUrl } from "@/src/lib/api-normalize";
 
 export const metadata: Metadata = {
-  title: "บริการของเรา",
+  title: "บริการเช็กพื้นที่ ติดตั้งเน็ตบ้านทรู และย้ายจุดติดตั้ง",
   description:
-    "บริการตรวจสอบพื้นที่ ติดตั้งอินเทอร์เน็ต และดูแลหลังการขายโดยทีมงานมืออาชีพ พร้อมขั้นตอนชัดเจน",
+    "บริการของตัวแทนจำหน่ายทรูออนไลน์ เช็กพื้นที่ติดตั้งเน็ตบ้านทรูจากตำแหน่งบ้าน ประสานนัดช่างติดตั้ง และช่วยเรื่องย้ายจุดติดตั้งเมื่อย้ายบ้าน",
   alternates: { canonical: "/service" },
 };
 
