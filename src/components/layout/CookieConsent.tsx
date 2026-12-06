@@ -47,12 +47,16 @@ export default function CookieConsent() {
       className="pointer-events-none fixed inset-x-0 bottom-0 z-[110] px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
       aria-label="การตั้งค่าคุกกี้"
     >
-      <div className="pointer-events-auto mx-auto flex w-full max-w-[780px] flex-col gap-3 rounded-lg border border-white/10 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-md sm:flex-row sm:items-center">
+      {/* Phones get one compact row: the full-height card covered the hero's main buttons. */}
+      <div className="pointer-events-auto mx-auto flex w-full max-w-[780px] items-center gap-3 rounded-lg border border-white/10 bg-slate-950/95 p-3 text-white shadow-2xl backdrop-blur-md sm:p-4">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์ของคุณ</p>
-          <p className="mt-1 text-xs leading-5 text-slate-300">
-            คุกกี้ช่วยวิเคราะห์การใช้งาน (Google Analytics) และวัดผลโฆษณาของเราบน Google และ Facebook
-            (Meta Pixel) อ่านรายละเอียดใน{" "}
+          <p className="hidden text-sm font-semibold sm:block">เราใช้คุกกี้เพื่อปรับปรุงประสบการณ์ของคุณ</p>
+          <p className="text-xs leading-5 text-slate-300 sm:mt-1">
+            <span className="sm:hidden">เว็บนี้ใช้คุกกี้วิเคราะห์การใช้งานและวัดผลโฆษณา </span>
+            <span className="hidden sm:inline">
+              คุกกี้ช่วยวิเคราะห์การใช้งาน (Google Analytics) และวัดผลโฆษณาของเราบน Google และ Facebook
+              (Meta Pixel) อ่านรายละเอียดใน{" "}
+            </span>
             <Link
               href="/termsAndPrivacy"
               className="font-medium text-sky-300 underline underline-offset-2"
@@ -72,9 +76,9 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={handleAccept}
-            className="min-h-9 rounded-md bg-emerald-700 px-4 text-xs font-semibold text-white hover:bg-emerald-800"
+            className="min-h-9 rounded-md bg-emerald-700 px-3 text-xs font-semibold text-white hover:bg-emerald-800 sm:px-4"
           >
-            ยอมรับทั้งหมด
+            ยอมรับ<span className="hidden sm:inline">ทั้งหมด</span>
           </button>
         </div>
       </div>
