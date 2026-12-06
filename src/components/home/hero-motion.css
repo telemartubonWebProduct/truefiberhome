@@ -72,8 +72,6 @@
 @media(min-width:900px){
 .tfh .hm-panel{grid-template-columns:1.05fr .95fr;align-items:center;padding:34px 40px;gap:40px}
 .tfh .hm-choose{order:-1}
-.tfh .hm-now{grid-template-columns:1fr auto auto}
-.tfh .hm-cta{grid-column:auto;padding:0 22px}
 }
 @media(max-width:759px){
 .tfh .hm-stage{height:clamp(260px,35vh,320px)}

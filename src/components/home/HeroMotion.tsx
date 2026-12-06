@@ -209,7 +209,7 @@ export default function HeroMotion({
                 </small>
               </div>
               <button type="button" className="btn hm-cta" onClick={() => setFormOpen(true)}>
-                เช็กพื้นที่ติดตั้ง
+                สมัคร และ เช็กพื้นที่ติดตั้งตรงนี้
               </button>
             </div>
             <p className="hm-alt">
