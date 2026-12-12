@@ -182,13 +182,13 @@ export default function HeroMotion({
         <div className="hm-panel">
           <div>
             <h1>
-              <span className="nb">สมัครเน็ตบ้านทรู</span>{" "}
+              <span className="nb">ติดเน็ตบ้านทรู</span>{" "}
               <em key={plan.k} className="nb hm-flip">
                 {plan.k === first ? "เริ่ม" : "โปรนี้"} {formatPrice(plan.price)} บาท/เดือน
               </em>
             </h1>
             <p className="hm-lead">
-              ติดเน็ตบ้านทรูไฟเบอร์แท้พร้อมเราเตอร์ WiFi 6 ส่งตำแหน่งบ้านมา เจ้าหน้าที่เช็กคู่สายและนัดวันติดตั้งให้
+              สมัครเน็ตบ้านทรูไฟเบอร์แท้พร้อมเราเตอร์ WiFi 6 ส่งตำแหน่งบ้านมา เจ้าหน้าที่เช็กคู่สายและนัดวันติดตั้งให้
             </p>
             <p className="hm-trust">
               ดำเนินการโดย บริษัท เทเลมาร์ท คอมมิวนิเคชั่น จำกัด ตัวแทนจำหน่ายทรูออนไลน์ที่ได้รับการแต่งตั้ง
